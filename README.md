@@ -66,7 +66,7 @@ $ git clone https://github.com/Psychopoulet/warcraft3sounds --recursive
 In the "warcraft3sounds" downloaded folder, execute
 
 ```bash
-$ npm install --prod
+$ bun install --production
 ```
 
 > The @libsql/client package ships prebuilt binaries for the common platforms, so no compilation should be needed.
@@ -86,7 +86,7 @@ Once you have the sounds, put it all in the same folder, here "warcraft3sounds/l
 In the "warcraft3sounds" folder, execute
 
 ```bash
-$ npm run start
+$ bun run start
 ```
 
 Check the default basic interface http://localhost:8000
@@ -96,7 +96,7 @@ Check the default basic interface http://localhost:8000
 In the "warcraft3sounds" folder, execute
 
 ```bash
-$ npm run start -- [--port <port>]
+$ bun run start -- [--port <port>]
 ```
 
 Check the basic interface on http://localhost[:port]
@@ -108,7 +108,7 @@ Check the basic interface on http://localhost[:port]
 Build the image, start nginx + one app color, and serve HTTPS on port 8443 (self-signed cert). Details and flowcharts: **[DOC.md](./DOC.md)**.
 
 ```bash
-$ npm run docker-local-start
+$ bun run docker-local-start
 ```
 
 ```bash
@@ -116,7 +116,7 @@ $ curl -kfsS https://127.0.0.1:8443/health
 ```
 
 ```bash
-$ npm run docker-local-stop
+$ bun run docker-local-stop
 ```
 
 ### Thanks

@@ -162,7 +162,7 @@
         });
         globalThis.setTimeout = originalSetTimeout;
         process.exit = originalExit;
-        process.exitCode = originalExitCode;
+        process.exitCode = "undefined" === typeof originalExitCode ? 0 : originalExitCode;
         _restoreListeners(listeners);
         os.homedir = originalHomedir;
         _restoreEnv();
@@ -428,9 +428,8 @@ describe("application entry failures", () => {
     it("should boot when this file is the program", async () => {
 
         const child = spawn(process.execPath, [
-            "-r",
-            join(__dirname, "register.js"),
-            "-r",
+            "--conditions=require",
+            "--preload",
             join(__dirname, "helpers", "emit-sigterm.js"),
             join(__dirname, "..", "lib", "src", "main.cts")
         ], {

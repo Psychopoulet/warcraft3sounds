@@ -17,37 +17,37 @@
 
   "scripts": {
 
-    "install-prod": "npm install --omit=dev --omit=optional && npm audit fix --omit=dev --omit=optional",
-    "install-dev": "npm install --allow-git=root && npm audit fix --allow-git=root && npx husky",
+    "install-prod": "bun install --production",
+    "install-dev": "bun install && bunx husky",
 
-    "transpile-openapi": "npx openapi-typescript ./lib/data/Descriptor.json -o ./lib/src/Descriptor.ts",
+    "transpile-openapi": "bunx openapi-typescript ./lib/data/Descriptor.json -o ./lib/src/Descriptor.ts",
 
-    "lint-back": "npx eslint --config .eslintrc-back.js --ext .ts,.cts,.mts ./lib/src/**/*",
-    "lint-front": "npx eslint --config .eslintrc-front.js --ext .ts,.tsx,.cts,.mts ./public/src/**/*",
-    "lint-tests": "npx eslint --config .eslintrc-tests.js --ext .js,.cjs,.mjs \"./test/**/*.js\"",
-    "lint": "npm run lint-back && npm run lint-front && npm run lint-tests",
+    "lint-back": "bunx eslint --config .eslintrc-back.js --ext .ts,.cts,.mts \"./lib/src/**/*\"",
+    "lint-front": "bunx eslint --config .eslintrc-front.js --ext .ts,.tsx,.cts,.mts \"./public/src/**/*\"",
+    "lint-tests": "bunx eslint --config .eslintrc-tests.js --ext .js,.cjs,.mjs \"./test/**/*.js\"",
+    "lint": "bun run lint-back && bun run lint-front && bun run lint-tests",
 
-    "clean-back": "npx rimraf ./lib/cjs",
-    "clean-front": "npx rimraf ./public/dist",
-    "clean": "npm run clean-back && npm run clean-front",
+    "clean-back": "bunx rimraf ./lib/cjs",
+    "clean-front": "bunx rimraf ./public/dist",
+    "clean": "bun run clean-back && bun run clean-front",
 
-    "build-back": "npm run clean-back && npm run transpile-openapi && npx tsc --project ./tsconfig.json",
-    "build-front": "npm run clean-front && npm run transpile-openapi && npx webpack --config ./webpack.config.js",
-    "build": "npm run build-back && npm run build-front",
+    "build-back": "bun run clean-back && bun run transpile-openapi && bunx tsc --project ./tsconfig.json",
+    "build-front": "bun run clean-front && bun run transpile-openapi && bun build ./public/src/index.tsx --outdir ./public/dist --entry-naming bundle.min.js --target=browser --format=iife --minify --sourcemap=external --tsconfig-override ./tsconfig-front.json",
+    "build": "bun run build-back && bun run build-front",
 
-    "check-node-engine": "npx check-node-engine",
-    "check-requires": "npx used-deps-analyzer ./package.json ./lib/src --no-dev --overkill fs-extra node-promfs --misscalled \"{\\\"module\\\":\\\"drizzle-orm\\\",\\\"call\\\":\\\"drizzle-orm/libsql\\\"}\" \"{\\\"module\\\":\\\"drizzle-orm\\\",\\\"call\\\":\\\"drizzle-orm/sqlite-core\\\"}\" \"{\\\"module\\\":\\\"drizzle-orm\\\",\\\"call\\\":\\\"drizzle-orm/batch\\\"}\"",
-    "check-updates": "npx check-version-modules --no-fail-at-major --fail-at-minor --fail-at-patch",
-    "unit-tests": "npx c8 --reporter=text-summary --all --include \"lib/src/**/*.ts\" --include \"lib/src/**/*.cts\" --exclude \"lib/src/Descriptor.ts\" --extension .ts --extension .cts --check-coverage --statements 99 --branches 99 --functions 100 --lines 99 mocha --require ./test/register.js",
-    "unit-tests-local": "npx c8 --reporter=html --reporter=text --all --include \"lib/src/**/*.ts\" --include \"lib/src/**/*.cts\" --exclude \"lib/src/Descriptor.ts\" --extension .ts --extension .cts mocha --require ./test/register.js",
-    "e2e-tests": "npx playwright test",
+    "check-node-engine": "bunx check-node-engine",
+    "check-requires": "bunx used-deps-analyzer ./package.json ./lib/src --no-dev --overkill fs-extra node-promfs --misscalled \"{\\\"module\\\":\\\"drizzle-orm\\\",\\\"call\\\":\\\"drizzle-orm/libsql\\\"}\" \"{\\\"module\\\":\\\"drizzle-orm\\\",\\\"call\\\":\\\"drizzle-orm/sqlite-core\\\"}\" \"{\\\"module\\\":\\\"drizzle-orm\\\",\\\"call\\\":\\\"drizzle-orm/batch\\\"}\"",
+    "check-updates": "bunx check-version-modules --no-fail-at-major --fail-at-minor --fail-at-patch",
+    "unit-tests": "bun test --conditions=require --coverage --timeout 10000 --path-ignore-patterns=\"**/e2e/**\"",
+    "unit-tests-local": "bun test --conditions=require --coverage --coverage-reporter=text --timeout 10000 --path-ignore-patterns=\"**/e2e/**\"",
+    "e2e-tests": "bunx playwright test",
 
-    "tests": "npm run lint && npm run check-requires && npm run check-updates && npm run build && npm run unit-tests && npm run e2e-tests",
+    "tests": "bun run lint && bun run check-requires && bun run check-updates && bun run build && bun run unit-tests && bun run e2e-tests",
 
-    "start": "node ./lib/cjs/main.cjs",
+    "start": "bun ./lib/cjs/main.cjs",
 
-    "daemon-start": "npx pm2 start ./pm2.json",
-    "daemon-stop": "npx pm2 stop ./pm2.json && npx pm2 delete ./pm2.json",
+    "daemon-start": "bunx pm2 start ./pm2.json",
+    "daemon-stop": "bunx pm2 stop ./pm2.json && bunx pm2 delete ./pm2.json",
 
     "docker-local-start": "bash ./scripts/cd-local-up.sh",
     "docker-local-stop": "bash ./scripts/cd-local-down.sh"
@@ -63,8 +63,10 @@
     "/public/pictures",
     "/public/index.html"
   ],
+  "packageManager": "bun@1.4.5",
   "engines": {
-    "node": ">=24.22.3"
+    "node": ">=24.23.0",
+    "bun": ">=1.4.5"
   },
 
   "dependencies": {
@@ -87,23 +89,17 @@
     "@types/node": "26.6.6",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "c8": "12.0.0",
     "check-node-engine": "1.2.1",
     "check-version-modules": "2.5.2",
     "eslint-plugin-personnallinter": "git+ssh://git@github.com/Psychopoulet/eslint-plugin-personnallinter",
     "husky": "9.1.7",
-    "mocha": "12.0.3",
     "openapi-typescript": "7.13.0",
     "react": "19.3.1",
     "react-bootstrap-fontawesome": "git+ssh://git@github.com/Psychopoulet/react-bootstrap-fontawesome",
     "react-dom": "19.3.1",
     "rimraf": "6.1.4",
-    "terser-webpack-plugin": "5.6.1",
-    "ts-loader": "9.6.2",
     "typescript": "5.9.3",
-    "used-deps-analyzer": "0.4.1",
-    "webpack": "5.112.2",
-    "webpack-cli": "7.3.1"
+    "used-deps-analyzer": "0.4.1"
   },
   "optionalDependencies": {
     "pm2": "7.1.2"

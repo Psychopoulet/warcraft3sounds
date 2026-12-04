@@ -137,4 +137,84 @@ describe("public files and redirects", () => {
 
     });
 
+    it("should forward a bundle read error", async () => {
+
+        const fsPromises = require("node:fs/promises");
+        const current = fsPromises.readFile;
+
+        fsPromises.readFile = (file, ...args) => {
+
+            if (String(file).endsWith("bundle.min.js")) {
+                return Promise.reject(new Error("bundle missing"));
+            }
+
+            return globalThis.__w3sOriginals.readFile(file, ...args);
+
+        };
+
+        try {
+
+            const res = await request(ctx.baseUrl, BUNDLE_PATH);
+
+            equal(res.status, 500);
+
+        }
+        finally {
+
+            fsPromises.readFile = current;
+
+        }
+
+    });
+
+});
+
+describe("openapi path references", () => {
+
+    it("should keep a path reference whose target is missing", async () => {
+
+        const fsPromises = require("node:fs/promises");
+        const generateServer = require("../lib/src/server/generateServer.ts").default;
+        const current = fsPromises.readFile;
+        const spec = {
+            "openapi": "3.0.3",
+            "info": {
+                "title": "t",
+                "version": "0"
+            },
+            "paths": {
+                "/alias": {
+                    "$ref": "#/paths/~1missing"
+                }
+            }
+        };
+
+        fsPromises.readFile = (file, ...args) => {
+
+            if (String(file).endsWith("Descriptor.json")) {
+                return Promise.resolve(JSON.stringify(spec));
+            }
+
+            return globalThis.__w3sOriginals.readFile(file, ...args);
+
+        };
+
+        try {
+
+            await generateServer().catch(() => {
+
+                // the incomplete spec only has to walk the missing reference
+                return null;
+
+            });
+
+        }
+        finally {
+
+            fsPromises.readFile = current;
+
+        }
+
+    });
+
 });

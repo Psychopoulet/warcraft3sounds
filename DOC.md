@@ -53,7 +53,7 @@ Overlays are **never** loaded together: `compose.sh` always uses the base file p
 Needs Docker Compose v2 and bash.
 
 ```bash
-npm run docker-local-start
+bun run docker-local-start
 ```
 
 Then:
@@ -63,12 +63,12 @@ curl -kfsS https://127.0.0.1:8443/health
 # → {"status":"ok"}
 ```
 
-A second `npm run docker-local-start` (after another image build) performs a **rolling** switch (blue ↔ green).
+A second `bun run docker-local-start` (after another image build) performs a **rolling** switch (blue ↔ green).
 
 Stop:
 
 ```bash
-npm run docker-local-stop
+bun run docker-local-stop
 ```
 
 ---
@@ -91,7 +91,7 @@ flowchart TD
     Cert -->|no| GenCert["openssl or alpine container<br/>writes gitignored certs"]
     Cert -->|yes| Build
     GenCert --> Build["scripts/build-image.sh<br/>deploy/Dockerfile copies lib/cjs + public/dist"]
-    Build -->|npm or docker build fails| FailBuild(["STOP — no containers started"])
+    Build -->|bun or docker build fails| FailBuild(["STOP — no containers started"])
     Build -->|ok| Deploy
 
     Remote --> Pull["ECR login + docker pull<br/>git checkout version tag"]
@@ -171,7 +171,7 @@ flowchart TD
     Start["cd-local-up.sh"] --> Cert{"fullchain.pem + privkey.pem<br/>in deploy/nginx/certs?"}
     Cert -->|no| OpenSSL["openssl req -x509<br/>or Docker alpine+openssl"]
     Cert -->|yes| Build
-    OpenSSL --> Build["build-image.sh<br/>npm run build + docker build -f deploy/Dockerfile<br/>warcraft3sounds"]
+    OpenSSL --> Build["build-image.sh<br/>bun run build + docker build -f deploy/Dockerfile<br/>warcraft3sounds"]
     Build -->|build fails| FailBuild["exit ≠ 0 — no containers touched"]
     Build -->|ok| Deploy["deploy.sh --env local"]
     Deploy --> End["print https://127.0.0.1:8443/health"]
@@ -260,7 +260,7 @@ Each overlay mounts its HTTP snippet as `/etc/nginx/http-listen.conf`. `nginx.co
 | Script | Role | Why it is a separate file |
 | --- | --- | --- |
 | [`scripts/compose.sh`](./scripts/compose.sh) | Defines `compose()`: `docker compose -f base -f overlay`. | Avoids repeating the four flags. **Sourced**, not meant to be run alone. |
-| [`scripts/build-image.sh`](./scripts/build-image.sh) | `npm run build` then `docker build -f deploy/Dockerfile -t name:tag .`. | [`deploy/Dockerfile`](./deploy/Dockerfile) copies **already built** `lib/cjs` and `public/dist`. GitHub CD will call the same script before `docker push`. |
+| [`scripts/build-image.sh`](./scripts/build-image.sh) | `bun run build` then `docker build -f deploy/Dockerfile -t name:tag .`. | [`deploy/Dockerfile`](./deploy/Dockerfile) copies **already built** `lib/cjs` and `public/dist`. GitHub CD will call the same script before `docker push`. |
 | [`scripts/deploy.sh`](./scripts/deploy.sh) | Rolling core: read active color → start the other → poll `/health` **inside** the container → rewrite `upstream.conf` → reload nginx → local HTTPS `curl` → stop the old color. Failed `/health` → **abort**, no switch. First run = bootstrap (one color + nginx). | **One** path for local and AWS (`--env`, `--image`, `--tag`). |
 | [`scripts/cd-local-up.sh`](./scripts/cd-local-up.sh) | Dev orchestrator: self-signed cert if missing + build `warcraft3sounds` + `deploy.sh --env local`. | You should not have to chain three commands by hand. |
 | [`scripts/cd-local-down.sh`](./scripts/cd-local-down.sh) | `compose down`. | Stops nginx and both colors without deleting the image. |
