@@ -17,8 +17,8 @@
 
   "scripts": {
 
-    "install-prod": "bun install --production",
-    "install-dev": "bun install && bunx husky",
+    "install-prod": "bun install --production && bun audit fix --production",
+    "install-dev": "bun install && bun audit fix && bunx husky",
 
     "transpile-openapi": "bunx openapi-typescript ./lib/data/Descriptor.json -o ./lib/src/Descriptor.ts",
 
