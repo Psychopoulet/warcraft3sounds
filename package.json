@@ -38,8 +38,7 @@
     "check-node-engine": "bunx check-node-engine",
     "check-requires": "bunx used-deps-analyzer ./package.json ./lib/src --no-dev --overkill fs-extra node-promfs --misscalled \"{\\\"module\\\":\\\"drizzle-orm\\\",\\\"call\\\":\\\"drizzle-orm/libsql\\\"}\" \"{\\\"module\\\":\\\"drizzle-orm\\\",\\\"call\\\":\\\"drizzle-orm/sqlite-core\\\"}\" \"{\\\"module\\\":\\\"drizzle-orm\\\",\\\"call\\\":\\\"drizzle-orm/batch\\\"}\"",
     "check-updates": "bunx check-version-modules --no-fail-at-major --fail-at-minor --fail-at-patch",
-    "unit-tests": "bun test --conditions=require --coverage --timeout 10000 --path-ignore-patterns=\"**/e2e/**\"",
-    "unit-tests-local": "bun test --conditions=require --coverage --coverage-reporter=text --timeout 10000 --path-ignore-patterns=\"**/e2e/**\"",
+    "unit-tests": "bun test --conditions=require --coverage --coverage-reporter=text --path-ignore-patterns=\"**/e2e/**\"",
     "e2e-tests": "bunx playwright test",
 
     "tests": "bun run lint && bun run check-requires && bun run check-updates && bun run build && bun run unit-tests && bun run e2e-tests",
