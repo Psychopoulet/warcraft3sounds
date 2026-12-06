@@ -4,9 +4,6 @@
     const fsPromises = require("node:fs/promises");
     const os = require("node:os");
 
-    // externals
-    const { afterAll, beforeAll } = require("bun:test");
-
 // private
 
     function _delegate (namespace, name) {
@@ -45,15 +42,3 @@ globalThis.__w3sOriginals = {
 
 _delegate(os, "homedir");
 _delegate(fsPromises, "readFile");
-
-if ("undefined" === typeof globalThis.before) {
-
-    globalThis.before = beforeAll;
-
-}
-
-if ("undefined" === typeof globalThis.after) {
-
-    globalThis.after = afterAll;
-
-}

@@ -136,13 +136,13 @@ describe("API OpenAPI", () => {
 
     let ctx = null;
 
-    before(async () => {
+    beforeAll(async () => {
 
         ctx = await startHttpTest();
 
     });
 
-    after(async () => {
+    afterAll(async () => {
 
         if (ctx) {
             await stopHttpTest(ctx);
@@ -226,7 +226,7 @@ describe("notworded", () => {
     let model = null;
     let unnamed = null;
 
-    before(async () => {
+    beforeAll(async () => {
 
         model = createCatalogModel();
         await model.init();
@@ -235,7 +235,7 @@ describe("notworded", () => {
 
     });
 
-    after(async () => {
+    afterAll(async () => {
 
         if (model) {
             await model.release();

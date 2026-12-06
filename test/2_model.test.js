@@ -210,7 +210,7 @@ describe("model", () => {
 
         let model = null;
 
-        before(async () => {
+        beforeAll(async () => {
 
             setSoundsDirectory(SOUNDS_DIR);
             model = createTestModel();
@@ -218,7 +218,7 @@ describe("model", () => {
 
         });
 
-        after(async () => {
+        afterAll(async () => {
 
             setSoundsDirectory(null);
 

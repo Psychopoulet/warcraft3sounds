@@ -172,13 +172,13 @@ describe("blocked IP and request errors", () => {
 
     let ctx = null;
 
-    before(async () => {
+    beforeAll(async () => {
 
         ctx = await startHttpTest();
 
     });
 
-    after(async () => {
+    afterAll(async () => {
 
         if (ctx) {
             await stopHttpTest(ctx);
@@ -234,7 +234,7 @@ describe("pathErrorGlobal", () => {
     const originalHomedir = os.homedir;
     let home = null;
 
-    before(async () => {
+    beforeAll(async () => {
 
         await _wait(200);
         await waitToCheckFiles();

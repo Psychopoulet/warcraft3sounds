@@ -19,13 +19,13 @@ describe("sounds", () => {
 
     let ctx = null;
 
-    before(async () => {
+    beforeAll(async () => {
 
         ctx = await startHttpTest();
 
     });
 
-    after(async () => {
+    afterAll(async () => {
 
         if (ctx) {
             await stopHttpTest(ctx);
