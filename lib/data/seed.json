@@ -1241,6 +1241,21 @@
         {"k_character":406,"k_action_type":6,"code":"fun3","name":"Les hommes viennent de Mars et moi de la tombe","file":"DarkRangerPissed3.wav"},
         {"k_character":406,"k_action_type":6,"code":"fun4","name":"J'ai passé un entretien d'embauche l'autre jour et ils se demandaient : \"Quelle est cette odeur ?\". J'ai répondu : \"Désolé, c'est moi.\", alors ils m'ont dis que je n'arriverais pas à m'intégrer dans les équipes, parce qu'ils étaient vivants et que j'étais morte. Mais quand j'ai dis que je pouvais travailler 24 heures sur 24, ils ont changé d'avis et m'ont affecté au service du nettoyage.","file":"DarkRangerPissed4.wav"},
         {"k_character":406,"k_action_type":7,"code":"death1","name":"Aaaah !","file":"DarkRangerDeath.wav"},
+        {"k_character":409,"k_action_type":2,"code":"warcry1","name":"Ambuscade !","file":"BanditWarcry1.wav"},
+        {"k_character":409,"k_action_type":3,"code":"what1","name":"Paré.","file":"BanditWhat1.wav"},
+        {"k_character":409,"k_action_type":3,"code":"what2","name":"Quelle est ma cible ?","file":"BanditWhat2.wav"},
+        {"k_character":409,"k_action_type":3,"code":"what3","name":"Léon, nettoyeur.","file":"BanditWhat3.wav"},
+        {"k_character":409,"k_action_type":4,"code":"yes1","name":"Oki doki.","file":"BanditYes1.wav"},
+        {"k_character":409,"k_action_type":4,"code":"yes2","name":"C'est parti !","file":"BanditYes2.wav"},
+        {"k_character":409,"k_action_type":4,"code":"yes3","name":"Très bien.","file":"BanditYes3.wav"},
+        {"k_character":409,"k_action_type":5,"code":"attack1","name":"À l'assaut !","file":"BanditYesAttack1.wav"},
+        {"k_character":409,"k_action_type":5,"code":"attack2","name":"Cameron !","file":"BanditYesAttack2.wav"},
+        {"k_character":409,"k_action_type":5,"code":"attack3","name":"Sus !","file":"BanditYesAttack3.wav"},
+        {"k_character":409,"k_action_type":6,"code":"fun1","name":"L'homme de pampa, parfois rude, reste toujours courtois.","file":"BanditPissed1.wav"},
+        {"k_character":409,"k_action_type":6,"code":"fun2","name":"En général, j'travaille tout seul.","file":"BanditPissed2.wav"},
+        {"k_character":409,"k_action_type":6,"code":"fun3","name":"Éteins la lumière.","file":"BanditPissed3.wav"},
+        {"k_character":409,"k_action_type":6,"code":"fun4","name":"Montre-moi ton côté sombre.","file":"BanditPissed4.wav"},
+        {"k_character":409,"k_action_type":6,"code":"fun5","name":"C'est n'est pas ma marque préférée.","file":"BanditPissed5.wav"},
         {"k_character":409,"k_action_type":7,"code":"death1","name":"Mort","file":"BanditDeath1.wav"}
     ]
 }
