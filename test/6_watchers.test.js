@@ -61,7 +61,7 @@ describe("watchers-to-check files", () => {
 
     // the previous test files record their own 404 in the background : let them finish
     // before the home directory is replaced, or their write would land in the temporary one
-    before(async () => {
+    beforeAll(async () => {
 
         await _wait(200);
         await waitToCheckFiles();

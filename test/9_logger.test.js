@@ -227,7 +227,7 @@ describe("logger", () => {
     const originalEnv = process.env.NODE_ENV;
     let home = null;
 
-    after(async () => {
+    afterAll(async () => {
 
         os.homedir = originalHomedir;
 

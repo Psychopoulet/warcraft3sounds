@@ -1,5 +1,5 @@
+.cursor/plans
 PLAN*.md
-package-lock.json
 coverage/
 lib/cjs/
 lib/src/Descriptor.ts
