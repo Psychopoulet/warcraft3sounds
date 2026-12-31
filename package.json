@@ -97,7 +97,7 @@
     "react-bootstrap-fontawesome": "git+ssh://git@github.com/Psychopoulet/react-bootstrap-fontawesome",
     "react-dom": "19.3.1",
     "rimraf": "6.1.7",
-    "typescript": "5.9.3",
+    "typescript": "6.0.3",
     "used-deps-analyzer": "0.4.2"
   },
   "optionalDependencies": {
